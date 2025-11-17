@@ -198,12 +198,26 @@ LTI/
 │   ├── specs/            # Current specifications (what IS built)
 │   ├── changes/          # Proposed changes (what SHOULD change)
 │   └── project.md        # Project context and conventions
-├── <django-apps>/        # Django applications (to be created)
+├── spec/                  # OpenSpec specification files (YAML/OpenAPI)
+│   └── ats.yaml         # ATS domain specifications
+├── lti/                   # Django project configuration
+│   ├── settings.py      # Django settings
+│   ├── urls.py          # URL routing
+│   └── ...
+├── ats/                   # ATS Django app with DDD structure
+│   ├── domain/          # Domain layer: core business logic and models
+│   ├── application/     # Application layer: use cases and services
+│   ├── infrastructure/  # Infrastructure layer: database, external services
+│   └── api/             # API layer: DRF viewsets, serializers
 ├── manage.py             # Django management script
 ├── requirements.txt      # Python dependencies
 ├── docker-compose.yml    # Docker configuration for PostgreSQL
 └── README.md             # This file
 ```
+
+### Spec Directory
+
+The `spec/` directory at the project root contains OpenSpec specification files (e.g., `ats.yaml`). This directory is separate from `openspec/` which contains the OpenSpec workflow files (change proposals, specs, etc.). The `spec/` directory is intended for OpenAPI/YAML specification files that define API contracts and domain models.
 
 ## License
 
